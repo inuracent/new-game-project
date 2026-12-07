@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://elst0xn32iil"]
+
+[ext_resource type="Script" uid="uid://dca4ukyix28we" path="res://shop.gd" id="1_80nbo"]
+
+[node name="Control" type="Control" unique_id=1379450272]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_top = 9.0
+offset_right = 11.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_80nbo")
+
+[node name="vbox" type="VBoxContainer" parent="." unique_id=881150234]
+layout_mode = 0
+offset_left = 927.0
+offset_top = 127.0
+offset_right = 1231.0
+offset_bottom = 715.0
+
+[node name="pot" type="Label" parent="vbox" unique_id=255956409]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9912936, 0.3138589, 0.8215578, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0)
+theme_override_font_sizes/font_size = 57
+text = "       pot"
+
+[node name="items" type="GridContainer" parent="vbox" unique_id=1688623557]
+layout_mode = 2
+columns = 2
+
+[node name="1" type="Button" parent="vbox/items" unique_id=1639384999]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+text = "1"
+
+[node name="2" type="Button" parent="vbox/items" unique_id=1758625042]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+text = "2"
+
+[node name="3" type="Button" parent="vbox/items" unique_id=1164934282]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+text = "3"
+
+[node name="4" type="Button" parent="vbox/items" unique_id=1730357473]
+custom_minimum_size = Vector2(150, 100)
+layout_mode = 2
+text = "4"
+
+[node name="clear" type="Button" parent="vbox" unique_id=779260089]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "pour out ?"
+
+[node name="brew" type="Button" parent="vbox" unique_id=782553386]
+layout_mode = 2
+theme_override_font_sizes/font_size = 45
+text = "make ?"
+
+[node name="result" type="Label" parent="vbox" unique_id=1581437022]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+
+[node name="request" type="Label" parent="vbox" unique_id=1567820234]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
