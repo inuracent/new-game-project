@@ -1,25 +1,28 @@
 [gd_scene format=3 uid="uid://elst0xn32iil"]
 
 [ext_resource type="Script" uid="uid://dca4ukyix28we" path="res://shop.gd" id="1_80nbo"]
+[ext_resource type="Texture2D" uid="uid://c1dduwoycjwr8" path="res://human.png" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://ds2d01umuxxu8" path="res://horse.jpg" id="3_feb5d"]
 
 [node name="Control" type="Control" unique_id=1379450272]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 11.0
-offset_top = 9.0
-offset_right = 11.0
-offset_bottom = 9.0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 3.0
+offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_80nbo")
 
 [node name="vbox" type="VBoxContainer" parent="." unique_id=881150234]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 927.0
+offset_left = 957.0
 offset_top = 127.0
-offset_right = 1231.0
+offset_right = 1261.0
 offset_bottom = 715.0
 
 [node name="pot" type="Label" parent="vbox" unique_id=255956409]
@@ -31,7 +34,7 @@ text = "       pot"
 
 [node name="items" type="GridContainer" parent="vbox" unique_id=1688623557]
 layout_mode = 2
-columns = 2
+size_flags_horizontal = 4
 
 [node name="1" type="Button" parent="vbox/items" unique_id=1639384999]
 custom_minimum_size = Vector2(150, 100)
@@ -48,14 +51,9 @@ custom_minimum_size = Vector2(150, 100)
 layout_mode = 2
 text = "3"
 
-[node name="4" type="Button" parent="vbox/items" unique_id=1730357473]
-custom_minimum_size = Vector2(150, 100)
-layout_mode = 2
-text = "4"
-
 [node name="clear" type="Button" parent="vbox" unique_id=779260089]
 layout_mode = 2
-theme_override_font_sizes/font_size = 45
+theme_override_font_sizes/font_size = 40
 text = "pour out ?"
 
 [node name="brew" type="Button" parent="vbox" unique_id=782553386]
@@ -63,10 +61,42 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 45
 text = "make ?"
 
-[node name="result" type="Label" parent="vbox" unique_id=1581437022]
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 2
+[node name="request" type="Label" parent="." unique_id=1807587528]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 470.0
+offset_top = 66.0
+offset_right = 787.0
+offset_bottom = 166.0
+theme_override_font_sizes/font_size = 40
 
-[node name="request" type="Label" parent="vbox" unique_id=1567820234]
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 2
+[node name="result" type="Label" parent="." unique_id=1158587233]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_right = 341.0
+offset_bottom = 87.0
+theme_override_font_sizes/font_size = 40
+
+[node name="human" type="Sprite2D" parent="." unique_id=260507249]
+unique_name_in_owner = true
+position = Vector2(626.99994, 402)
+scale = Vector2(3.2265623, 3.109375)
+texture = ExtResource("2_e2o6t")
+
+[node name="horse" type="Sprite2D" parent="." unique_id=239776061]
+unique_name_in_owner = true
+visible = false
+position = Vector2(1079, 326)
+texture = ExtResource("3_feb5d")
+
+[node name="score" type="Label" parent="." unique_id=844747432]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -4.0
+offset_top = 587.0
+offset_right = 291.0
+offset_bottom = 724.0
+theme_override_font_sizes/font_size = 100
+text = "0"
