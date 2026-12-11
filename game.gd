@@ -163,6 +163,6 @@ func _next_customer():
 
 func _update_info_label():
 	_calendar.update_day(_current_day + 1)
-	_info_label.text += "Served: " + str(_customers_served) + "/"
+	_info_label.text = "Served: " + str(_customers_served) + "/"
 	_info_label.text += str(customers_per_day[_current_day])
 	_info_label.text += "\nScore: " + str(_current_score)
