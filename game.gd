@@ -20,7 +20,8 @@ static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
 	["B", "B", "D"],
 	["B", "C", "D"],
 ]
-static var days: Array[int] = [
+
+static var customers_per_day: Array[int] = [
 	4,5,7,10,14,19,25,32
 ]
 
@@ -36,6 +37,8 @@ var _current_score: int = 0:
 		_current_score = new_value
 		_update_info_label()
 var _current_request: REQUESTS = REQUESTS.STRONG
+var _current_day: int = 1
+var _customers_served: int = 0
 
 func _ready():
 	for child in %Ingredients.get_children():
@@ -48,6 +51,7 @@ func _ready():
 	_explosion_sprite.hide()
 	
 	_next_customer()
+	_update_info_label()
 
 
 func _on_ingredient_pressed(ingredient: Ingredient):
@@ -80,6 +84,13 @@ func _on_serve_button_pressed():
 	await _customer.animate_request_effect(request_recipes.find(pot_contents) as REQUESTS)
 	await _customer.exit()
 	_next_customer()
+	_customers_served += 1
+	
+	if _customers_served >= customers_per_day[_current_day]: # Go to next day
+		_current_day = mini(customers_per_day.size() - 1, _current_day + 1)
+		_customers_served = 0
+	
+	_update_info_label()
 
 
 func _next_customer():
@@ -90,6 +101,7 @@ func _next_customer():
 
 
 func _update_info_label():
-	_info_label.text = "Day \n" + str(days[0])
-	_info_label.text += str(_current_score)+"/" + str(days[0])
-	
+	_info_label.text = "Day " + str(_current_day) + "\n"
+	_info_label.text += "Served: " + str(_customers_served) + "/"
+	_info_label.text += str(customers_per_day[_current_day - 1])
+	_info_label.text += "\nScore: " + str(_current_score)
