@@ -3,12 +3,13 @@
 [ext_resource type="Script" uid="uid://bi1frrbchgjfc" path="res://menu.gd" id="1_l48gv"]
 [ext_resource type="Texture2D" uid="uid://c1dduwoycjwr8" path="res://assets/human.png" id="1_ouk20"]
 [ext_resource type="Texture2D" uid="uid://dhgq372a1iqjy" path="res://assets/calender.png" id="1_ytr4m"]
+[ext_resource type="Texture2D" uid="uid://dexch3s6swjjk" path="res://assets/noitop.png" id="2_ecwwl"]
 [ext_resource type="Texture2D" uid="uid://c70am0urt6dqd" path="res://assets/explosion_sprites.png" id="2_mae5d"]
 [ext_resource type="Texture2D" uid="uid://clcdtoa7v0r" path="res://assets/mixed_potion.png" id="3_l48gv"]
 [ext_resource type="Texture2D" uid="uid://bycvg7eh0nwer" path="res://assets/speech_bubble.png" id="5_ecwwl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
-bg_color = Color(1.2513996e-06, 0.6646951, 0.29900306, 1)
+bg_color = Color(0.77254903, 0.47058824, 0.20784314, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4hy44"]
 atlas = ExtResource("2_mae5d")
@@ -47,7 +48,7 @@ animations = [{
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrnbx"]
-bg_color = Color(0.8421364, 0.544564, 0, 1)
+bg_color = Color(0.77254903, 0.47058824, 0.20784314, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l48gv"]
 bg_color = Color(0.8768778, 0, 0.041697092, 1)
@@ -70,21 +71,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.77696127, 0.39408672, 0.7707012, 1)
-
-[node name="name" type="Label" parent="." unique_id=1622907235]
-unique_name_in_owner = true
-texture_filter = 5
-layout_mode = 0
-offset_left = 424.0
-offset_top = 8.0
-offset_right = 865.0
-offset_bottom = 200.0
-theme_override_colors/font_color = Color(0.9999997, 0.19248846, 0.36627477, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 140
-text = "noitop"
+color = Color(0.495479, 0.24990502, 0.17947534, 1)
 
 [node name="play" type="Button" parent="." unique_id=1707873127]
 unique_name_in_owner = true
@@ -98,10 +85,15 @@ theme_override_font_sizes/font_size = 57
 theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
 text = "PLAY ?"
 
+[node name="Noitop" type="Sprite2D" parent="." unique_id=1146140380]
+position = Vector2(632, 256)
+scale = Vector2(6, 6)
+texture = ExtResource("2_ecwwl")
+
 [node name="date" type="Sprite2D" parent="." unique_id=1071691907]
 unique_name_in_owner = true
-position = Vector2(134.00002, 134)
-scale = Vector2(2.4062502, 2.65625)
+position = Vector2(114.00001, 114)
+scale = Vector2(2.09375, 2.34375)
 texture = ExtResource("1_ytr4m")
 
 [node name="human" type="Sprite2D" parent="." unique_id=1122319827]
@@ -112,8 +104,8 @@ texture = ExtResource("1_ouk20")
 
 [node name="potion" type="Sprite2D" parent="." unique_id=1671114565]
 unique_name_in_owner = true
-position = Vector2(1160, 544)
-scale = Vector2(9.750001, 11.375)
+position = Vector2(1192, 576)
+scale = Vector2(7.125, 7.9375)
 texture = ExtResource("3_l48gv")
 
 [node name="boom" type="AnimatedSprite2D" parent="." unique_id=698773583]
@@ -144,9 +136,9 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 464.0
 offset_top = 360.0
-offset_right = 816.0
+offset_right = 824.0
 offset_bottom = 458.0
-theme_override_colors/font_color = Color(0.9889428, 0.8134616, 1.1551381e-06, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 65
 theme_override_styles/normal = SubResource("StyleBoxFlat_nrnbx")
 text = "credits"
