@@ -98,6 +98,7 @@ func _on_serve_button_pressed():
 	_pot.clear()
 	
 	if not request_recipes.has(pot_contents): # Recipe does not exist
+		Audio.play("Explosion")
 		_explosion_sprite.show()
 		_explosion_sprite.play("explosion")
 		await _explosion_sprite.animation_finished
@@ -120,7 +121,7 @@ func _on_serve_button_pressed():
 	
 	_customers_served += 1
 	_update_info_label()
-
+	
 	if _customers_served >= customers_per_day[_current_day]: # Go to next day
 		_current_day = mini(customers_per_day.size() - 1, _current_day + 1)
 		_customers_served = 0

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c3g6d60ysudwc" path="res://autoload/audio.gd" id="1_7246o"]
 [ext_resource type="AudioStream" uid="uid://cythvpgp6arni" path="res://audio/two_left_socks.ogg" id="2_uw2yb"]
+[ext_resource type="AudioStream" uid="uid://be56sfu4m21x3" path="res://audio/explosion.wav" id="5_0rit4"]
 [ext_resource type="AudioStream" uid="uid://bp0l3qftwtiw3" path="res://audio/button click.wav" id="7_d3qhs"]
 [ext_resource type="AudioStream" uid="uid://dk3gh6ypvwfrf" path="res://audio/light_thump.wav" id="10_at2qi"]
 
@@ -19,3 +20,7 @@ stream = ExtResource("7_d3qhs")
 
 [node name="Thump" type="AudioStreamPlayer" parent="." unique_id=1745563231]
 stream = ExtResource("10_at2qi")
+
+[node name="Explosion" type="AudioStreamPlayer" parent="." unique_id=1902666292]
+stream = ExtResource("5_0rit4")
+volume_db = -5.0
