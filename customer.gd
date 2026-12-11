@@ -32,6 +32,17 @@ func animate_request_effect(request: Game.REQUESTS):
 		
 		_horse_sprite.hide()
 		_horse_sprite.global_position = horse_initial_pos
+	
+	elif request == Game.REQUESTS.CTHULHU:
+		await _play_animation("Tentacles", true)
+		_play_animation("TentaclesIdle", false)
+	
+	elif request == Game.REQUESTS.SLEEP:
+		_play_animation("SleepZzz", false)
+		await _play_animation("Sleep", false)
+	
+	elif request == Game.REQUESTS.ARMOUR:
+		await _play_animation("Armour", false)
 
 
 func exit():
@@ -42,7 +53,7 @@ func exit():
 		1.0)
 	
 	await tween.finished
-	_reset_position()
+	_reset()
 
 
 func enter():
@@ -54,15 +65,39 @@ func enter():
 
 const _x_offset: float = 800.0
 var _initial_pos: Vector2 = Vector2.ZERO
+var _animations: Array[AnimatedSprite2D] = []
 
 @onready var _customer_sprite: Sprite2D = %CustomerSprite
 @onready var _horse_sprite: Sprite2D = %HorseSprite
+@onready var _animations_parent: Node2D = %AnimationsParent
 
 func _ready() -> void:
 	_initial_pos = global_position
-	_reset_position()
-	_horse_sprite.hide()
+	
+	for child in _animations_parent.get_children():
+		if child is AnimatedSprite2D:
+			_animations.append(child)
+	
+	_reset()
 
 
-func _reset_position():
+func _reset():
 	global_position = Vector2(_initial_pos.x - _x_offset, _initial_pos.y)
+	
+	_customer_sprite.show()
+	_horse_sprite.hide()
+	
+	for animation in _animations:
+		animation.stop()
+		animation.hide()
+
+
+func _play_animation(anim_name: String, hide_after: bool):
+	_customer_sprite.hide()
+	var anim: AnimatedSprite2D = _animations_parent.get_node(anim_name)
+	anim.show()
+	anim.play("default")
+	await anim.animation_finished
+	
+	if hide_after:
+		anim.hide()

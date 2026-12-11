@@ -20,23 +20,25 @@ static var request_descriptions: Array[String] = [
 	'I want to sleep NOW!',
 	'I like turtle.'
 ]
-static var reply_effects: Array[String] = [
-	'Now i can beat up Jimmy.',
+
+static var request_replies: Array[String] = [
+	'Now I can beat up Jimmy.',
 	'Now I can steal from the cookie jar.',
 	'Watch out superman i am coming for you.',
 	'Oh so that how they rush in war.',
 	'!$&#@)&$#){/?>,<:[+=;',
-	'Z Z Z Z',
+	'ZZZ',
 	'YAY! I AM A TURTLE!',
 ]
+
 static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
 	["D", "D", "D"],
 	["B", "B", "C"],
 	["B", "B", "D"],
 	["B", "C", "D"],
 	["C", "C", "D"],
-	["C", "C", "B"],
-	["D", "D", "C"],
+	["B", "C", "C"],
+	["C", "D", "D"],
 ]
 
 static var customers_per_day: Array[int] = [4,5,7,10,14,19,25,32]
@@ -99,7 +101,7 @@ func _on_serve_button_pressed():
 	
 	if pot_contents == request_recipes[_current_request]: # Correct recipe
 		_current_score += 1
-		_request_label.text = 'Thanks that is what I want :]'
+		_request_label.text = request_replies[_current_request]
 	else:
 		_request_label.text = "I gonna report your shop >:["
 		_current_score -= 1
