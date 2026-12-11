@@ -1,8 +1,6 @@
 class_name Game
 extends Node2D
 
-const CUSTOMER = preload("uid://6qjgt17rgpxn")
-
 enum REQUESTS {
 	STRONG = 0,
 	INVISIBLE,
