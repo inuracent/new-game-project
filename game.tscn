@@ -6,7 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://6hyaot8tgoye" path="res://pot.tscn" id="3_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://ca0jhi6if10sa" path="res://ingredients/ingredient.tscn" id="3_feb5d"]
 [ext_resource type="Texture2D" uid="uid://c70am0urt6dqd" path="res://assets/explosion_sprites.png" id="4_7jktm"]
+[ext_resource type="Texture2D" uid="uid://c6jsselqp8ubo" path="res://assets/potion_flask.png" id="5_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://bycvg7eh0nwer" path="res://assets/speech_bubble.png" id="6_eow3j"]
+[ext_resource type="Script" uid="uid://c0q7431wjlb66" path="res://potion_sprite.gd" id="6_vef74"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
 atlas = ExtResource("4_7jktm")
@@ -60,9 +62,16 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 position = Vector2(640, 536)
 
+[node name="PotionSprite" type="Sprite2D" parent="." unique_id=2059212230]
+unique_name_in_owner = true
+position = Vector2(648, 456)
+scale = Vector2(3.4083333, 2.7775)
+texture = ExtResource("5_j5wjh")
+flip_h = true
+script = ExtResource("6_vef74")
+
 [node name="ExplosionSprite" type="AnimatedSprite2D" parent="." unique_id=1901024835]
 unique_name_in_owner = true
-visible = false
 position = Vector2(640, 392.00003)
 scale = Vector2(3.5312502, 3.3394377)
 sprite_frames = SubResource("SpriteFrames_hve3p")

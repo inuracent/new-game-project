@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://c3g6d60ysudwc" path="res://autoload/audio.gd" id="1_7246o"]
 [ext_resource type="AudioStream" uid="uid://cythvpgp6arni" path="res://audio/two_left_socks.ogg" id="2_uw2yb"]
 [ext_resource type="AudioStream" uid="uid://be56sfu4m21x3" path="res://audio/explosion.wav" id="5_0rit4"]
+[ext_resource type="AudioStream" uid="uid://dadjfrd3qrmyc" path="res://audio/splat.ogg" id="6_yacee"]
 [ext_resource type="AudioStream" uid="uid://bp0l3qftwtiw3" path="res://audio/button click.wav" id="7_d3qhs"]
+[ext_resource type="AudioStream" uid="uid://sdt3xu7w48r4" path="res://audio/glass_beads.ogg" id="7_lx04d"]
 [ext_resource type="AudioStream" uid="uid://dk3gh6ypvwfrf" path="res://audio/light_thump.wav" id="10_at2qi"]
 
 [node name="Audio" type="Node" unique_id=777583097]
@@ -23,4 +25,12 @@ stream = ExtResource("10_at2qi")
 
 [node name="Explosion" type="AudioStreamPlayer" parent="." unique_id=1902666292]
 stream = ExtResource("5_0rit4")
+volume_db = -5.0
+
+[node name="Splat" type="AudioStreamPlayer" parent="." unique_id=276382110]
+stream = ExtResource("6_yacee")
+volume_db = -5.0
+
+[node name="GlassBeads" type="AudioStreamPlayer" parent="." unique_id=1421556722]
+stream = ExtResource("7_lx04d")
 volume_db = -5.0

@@ -47,6 +47,7 @@ static var customers_per_day: Array[int] = [4,5,7,10,14,19,25,32]
 
 @onready var _customer: Customer = %Customer
 @onready var _pot: Pot = %Pot
+@onready var _potion_sprite: PotionSprite = %PotionSprite
 @onready var _explosion_sprite: AnimatedSprite2D = %ExplosionSprite
 @onready var _speech_bubble: Sprite2D = %SpeechBubble
 @onready var _request_label: Label = %RequestLabel
@@ -72,6 +73,7 @@ func _ready():
 	%ServeButton.pressed.connect(_on_serve_button_pressed)
 	%ClearButton.pressed.connect(_on_clear_button_pressed)
 	
+	_potion_sprite.hide()
 	_explosion_sprite.hide()
 	_speech_bubble.hide()
 	
@@ -97,13 +99,22 @@ func _on_serve_button_pressed():
 	pot_contents.sort()
 	_pot.clear()
 	
+	Audio.play("Explosion")
+	_explosion_sprite.show()
+	_explosion_sprite.play("explosion")
+	
 	if not request_recipes.has(pot_contents): # Recipe does not exist
-		Audio.play("Explosion")
-		_explosion_sprite.show()
-		_explosion_sprite.play("explosion")
 		await _explosion_sprite.animation_finished
 		_explosion_sprite.hide()
 		return
+	
+	_potion_sprite.randomise_color()
+	_potion_sprite.show()
+	
+	await _explosion_sprite.animation_finished
+	_explosion_sprite.hide()
+	
+	await _potion_sprite.fly_to(_customer.global_position)
 	
 	if pot_contents == request_recipes[_current_request]: # Correct recipe
 		_current_score += 1
