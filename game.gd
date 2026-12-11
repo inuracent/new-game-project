@@ -61,23 +61,21 @@ func _on_serve_button_pressed():
 		print("Pot needs 3 ingredients")
 		return
 	
-	var _pot_contents := _pot.get_contents()
-	_pot_contents.sort()
+	var pot_contents := _pot.get_contents()
+	pot_contents.sort()
 	_pot.clear()
 	
-	if not request_recipes.has(_pot_contents): # Recipe does not exist
+	if not request_recipes.has(pot_contents): # Recipe does not exist
 		_explosion_sprite.show()
 		_explosion_sprite.play("explosion")
 		await _explosion_sprite.animation_finished
 		_explosion_sprite.hide()
 		return
 	
-	if _pot_contents == request_recipes[_current_request]: # Correct recipe
+	if pot_contents == request_recipes[_current_request]: # Correct recipe
 		_current_score += 1
 	
-	_customer.animate_request_effect(_current_request)
-	
-	await _customer.animate_request_effect(_current_request)
+	await _customer.animate_request_effect(request_recipes.find(pot_contents) as REQUESTS)
 	await _customer.exit()
 	_next_customer()
 
