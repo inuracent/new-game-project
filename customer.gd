@@ -29,8 +29,8 @@ func animate_request_effect(request: Game.REQUESTS):
 		var horse_initial_pos := _horse_sprite.global_position
 		tween.set_parallel()
 		tween.tween_property(_horse_sprite, "global_position", horse_initial_pos + Vector2(-1720, 0), 7.0)
-		tween.tween_property(_horse_sprite, "rotation_degrees", -90, 2).set_delay(1.5)
-		tween.tween_property(_horse_sprite, "rotation_degrees", 0, 2).set_delay(6.0)
+		tween.tween_property(_customer_sprite, "rotation_degrees", -90.0, 2.0).set_delay(1.5)
+		tween.tween_property(_customer_sprite, "rotation_degrees", 0.0, 2.0).set_delay(6.0)
 		await tween.finished
 		
 		_horse_sprite.hide()
