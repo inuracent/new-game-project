@@ -11,14 +11,21 @@ static var request_descriptions: Array[String] = [
 	"I want the strength of 10 men.",
 	"I want to sneak around.",
 	"I want to touch the sky.",
-	"I want to learn about history."
+	"I want to learn about history.",
+	"I want to give cthulhu my body",
 ]
-
+static var reply_effects: Array[String] = [
+	'now i can beat up jimmy',
+	'now I can steal from the cookie jar',
+	'watch out superman i am coming for you',
+	'oh so that how they rush in war',
+]
 static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
 	["D", "D", "D"],
 	["B", "B", "C"],
 	["B", "B", "D"],
 	["B", "C", "D"],
+	['C','C','C'],
 ]
 
 static var customers_per_day: Array[int] = [
