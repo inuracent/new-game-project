@@ -6,9 +6,9 @@ enum REQUESTS {
 	INVISIBLE,
 	FLY,
 	HORSE,
-	cthulu,
-	sleep,
-	amor,
+	CTHULHU,
+	SLEEP,
+	ARMOUR,
 	}
 
 static var request_descriptions: Array[String] = [
@@ -16,31 +16,31 @@ static var request_descriptions: Array[String] = [
 	"I want to sneak around.",
 	"I want to touch the sky.",
 	"I want to learn about history.",
-	"I want to give cthulhu my body",
-	'i want to sleep NOW!',
-	'i like turtle'
+	"I want to give cthulhu my body.",
+	'I want to sleep NOW!',
+	'I like turtle.'
 ]
 static var reply_effects: Array[String] = [
-	'now i can beat up jimmy',
-	'now I can steal from the cookie jar',
-	'watch out superman i am coming for you',
-	'oh so that how they rush in war',
+	'Now i can beat up Jimmy.',
+	'Now I can steal from the cookie jar.',
+	'Watch out superman i am coming for you.',
+	'Oh so that how they rush in war.',
 	'!$&#@)&$#){/?>,<:[+=;',
 	'Z Z Z Z',
-	'YA I AM A TURTLE',
-	
+	'YAY! I AM A TURTLE!',
 ]
 static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
 	["D", "D", "D"],
 	["B", "B", "C"],
 	["B", "B", "D"],
 	["B", "C", "D"],
-	['C','C','C'],
+	["C", "C", "D"],
+	["C", "C", "B"],
+	["D", "D", "C"],
 ]
 
-static var customers_per_day: Array[int] = [
-	4,5,7,10,14,19,25,32
-]
+static var customers_per_day: Array[int] = [4,5,7,10,14,19,25,32]
+
 
 
 @onready var _customer: Customer = %Customer
