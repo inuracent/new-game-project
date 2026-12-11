@@ -48,6 +48,7 @@ static var customers_per_day: Array[int] = [4,5,7,10,14,19,25,32]
 @onready var _customer: Customer = %Customer
 @onready var _pot: Pot = %Pot
 @onready var _explosion_sprite: AnimatedSprite2D = %ExplosionSprite
+@onready var _speech_bubble: Sprite2D = %SpeechBubble
 @onready var _request_label: Label = %RequestLabel
 @onready var _info_label: Label = %InfoLabel
 @onready var _day_overlay: ColorRect = %DayOverlay
@@ -72,6 +73,7 @@ func _ready():
 	%ClearButton.pressed.connect(_on_clear_button_pressed)
 	
 	_explosion_sprite.hide()
+	_speech_bubble.hide()
 	
 	_next_customer()
 	_update_info_label()
@@ -104,13 +106,17 @@ func _on_serve_button_pressed():
 	
 	if pot_contents == request_recipes[_current_request]: # Correct recipe
 		_current_score += 1
+		_speech_bubble.show()
 		_request_label.text = request_replies[_current_request]
 	else:
+		_speech_bubble.show()
 		_request_label.text = "I gonna report your shop >:["
 		_current_score -= 1
 	
 	await _customer.animate_request_effect(request_recipes.find(pot_contents) as REQUESTS)
 	await _customer.exit()
+	
+	_speech_bubble.hide()
 	
 	_customers_served += 1
 	_update_info_label()
@@ -136,6 +142,7 @@ func _next_customer():
 	_request_label.text = ""
 	await _customer.enter()
 	_current_request = REQUESTS.values().pick_random()
+	_speech_bubble.show()
 	_request_label.text = request_descriptions[_current_request]
 
 
