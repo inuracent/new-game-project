@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://c6jsselqp8ubo" path="res://assets/potion_flask.png" id="5_j5wjh"]
 [ext_resource type="Texture2D" uid="uid://bycvg7eh0nwer" path="res://assets/speech_bubble.png" id="6_eow3j"]
 [ext_resource type="Script" uid="uid://c0q7431wjlb66" path="res://potion_sprite.gd" id="6_vef74"]
+[ext_resource type="PackedScene" uid="uid://cc7cjdiddanuy" path="res://calendar.tscn" id="7_hve3p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
 atlas = ExtResource("4_7jktm")
@@ -85,6 +86,10 @@ position = Vector2(420.50003, 109.125015)
 scale = Vector2(3.4083333, 2.7775)
 texture = ExtResource("6_eow3j")
 flip_h = true
+
+[node name="Calendar" parent="." unique_id=1904154222 instance=ExtResource("7_hve3p")]
+position = Vector2(1168, 112)
+scale = Vector2(3.4083333, 2.7775)
 
 [node name="UI" type="Node" parent="." unique_id=481724392]
 
