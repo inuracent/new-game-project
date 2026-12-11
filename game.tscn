@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://c0q7431wjlb66" path="res://potion_sprite.gd" id="6_vef74"]
 [ext_resource type="PackedScene" uid="uid://cc7cjdiddanuy" path="res://calendar.tscn" id="7_hve3p"]
 [ext_resource type="Texture2D" uid="uid://clcdtoa7v0r" path="res://assets/mixed_potion.png" id="7_mfdv2"]
+[ext_resource type="PackedScene" uid="uid://cvkvtb25je5tc" path="res://menu.tscn" id="12_iotsf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
 atlas = ExtResource("4_7jktm")
@@ -183,3 +184,7 @@ theme_override_font_sizes/font_size = 100
 text = "DAY 1"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1051169225]
+
+[node name="menu" parent="CanvasLayer" unique_id=1558090307 instance=ExtResource("12_iotsf")]
