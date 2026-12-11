@@ -1,120 +1,96 @@
+class_name Game
 extends Node2D
-var score = 0
-var mix = []
-var current_request = ""
-var effects = ["fly", "strong", "invisible","horse"]
-var request = {
-	# the key is the data that is BEFORE of the colon:
-	#value is the data that is AFTER the colon:
-	"strong":"i want to carry tank",
-	"invisible": "i want go sneaky around" ,
-	"fly": "i want to touch the sky",
-	"horse":"i want to learn
-	chinese history"
-	
-}
-var recipes = {
-	"1,1": "fly",
-	"1,2": "invisible",
-	"1,3": "strong",
-	"2,3": "horse",
-}
+
+const CUSTOMER = preload("uid://6qjgt17rgpxn")
+
+enum REQUESTS {
+	STRONG = 0,
+	INVISIBLE,
+	FLY,
+	HORSE}
+
+static var request_descriptions: Array[String] = [
+	"I want the strength of 10 men.",
+	"I want to sneak around.",
+	"I want to touch the sky.",
+	"I want to learn about history."
+]
+
+static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
+	["D", "D", "D"],
+	["B", "B", "C"],
+	["B", "B", "D"],
+	[],
+]
+
+
+
+@onready var _customer: Customer = %Customer
+@onready var _pot: Pot = %Pot
+@onready var _explosion_sprite: AnimatedSprite2D = %ExplosionSprite
+@onready var _request_label: Label = %RequestLabel
+@onready var _info_label: Label = %InfoLabel
+
+var _current_score: int = 0:
+	set(new_value):
+		_current_score = new_value
+		_update_info_label()
+var _current_request: REQUESTS = REQUESTS.STRONG
 
 func _ready():
-	for button in $vbox/items.get_children():
-		
-		button.pressed.connect(_on_ingredient_pressed.bind(button.get_index() + 1))
-	$vbox/clear.pressed.connect(_on_clear_pressed)
-	$vbox/brew.pressed.connect(_on_brew_pressed)
-	pick_new_request()
-	update_label()
+	for child in %Ingredients.get_children():
+		if child is Ingredient:
+			child.pressed.connect(_on_ingredient_pressed.bind(child))
 	
-func pick_new_request():
-	current_request = request.values().pick_random()
-	%request.text = current_request
+	%ServeButton.pressed.connect(_on_serve_button_pressed)
+	%ClearButton.pressed.connect(_pot.clear)
+	
+	_explosion_sprite.hide()
+	
+	_next_customer()
 
-func _on_ingredient_pressed(number):
-	if mix.size() >= 3:
+
+func _on_ingredient_pressed(ingredient: Ingredient):
+	if _pot.is_full():
+		print("Pot is full")
 		return
-	mix.append(number)
-	update_label()
-
-func _on_clear_pressed():
-	mix.clear()
-	update_label()
-
-func _on_brew_pressed():
-	mix.sort()
-	var parts = []
-	for n in mix:
-		parts.append(str(n))
-	var key = ",".join(parts)
-
-	var made = "unknown"
-	if recipes.has(key):
-		made = recipes[key]
-	print(made, current_request)
-	if made == request.find_key(current_request):
-		%result.text = "Correct! You made " + made
-		score += 1
-		%score.text = str(score)
-	else:
-		%result.text = "Wrong! You made: " + made
-		score -= 1
-		%score.text =str(score)
-	animate_effect(made)
-
-	mix.clear()
-	update_label()
-	pick_new_request()
-
-func update_label():
-	$vbox/pot.text = "Pot: " + str(mix)
-func animate_effect(effect: String):
-	var tween := create_tween()
 	
-	if effect == "fly":
-		%request.visible = false
-		%vbox.visible = false
-		var start_pos = %human.global_position
-		var target_pos = start_pos + Vector2(1500, -500)
-		tween.tween_property(%human, "global_position", target_pos, 3)
-		tween.tween_interval(1)
-		tween.tween_property(%human, "global_position", start_pos, 2)
-		await tween.finished
-		%horse.visible = false
-		%vbox.visible = true
-	elif effect == "strong":
-		var start_scale = %human.scale
-		%request.visible = false
-		%vbox.visible = false
-		tween.tween_property(%human, "scale", Vector2(10.0, 10.0), 0.5)
-		tween.tween_interval(1)
-		tween.tween_property(%human, "scale", start_scale, 0.5)
-		await tween.finished
-		%horse.visible = false
-		%vbox.visible = true
-	elif effect == "invisible":
-		%request.visible = false
-		%vbox.visible = false
-		tween.tween_property(%human, "modulate:a", 0.0, 2)
-		tween.tween_interval(1)
-		tween.tween_property(%human, "modulate:a", 1.0, 3)
-		await tween.finished
-		%horse.visible = false
-		%vbox.visible = true
-	elif effect == "horse":
-		%vbox.visible = false
-		%request.visible = false
-		var rush_pos = %horse.global_position
-		var run_pos = rush_pos + Vector2(-1720, 0)
-		%horse.visible = true
-		tween.set_parallel()
-		tween.tween_property(%horse, "global_position", run_pos, 7)
-		tween.tween_property(%human, "rotation_degrees", -90, 2).set_delay(1.5)
-		tween.tween_property(%human, "rotation_degrees", 0, 2).set_delay(6.0)
-		await tween.finished
-		%horse.global_position = rush_pos
-		%horse.visible = false
-		%vbox.visible = true
-		
+	_pot.add(ingredient.get_id())
+
+
+func _on_serve_button_pressed():
+	if not _pot.is_full():
+		print("Pot needs 3 ingredients")
+		return
+	
+	var _pot_contents := _pot.get_contents()
+	_pot_contents.sort()
+	_pot.clear()
+	
+	if not request_recipes.has(_pot_contents): # Recipe does not exist
+		_explosion_sprite.show()
+		_explosion_sprite.play("explosion")
+		await _explosion_sprite.animation_finished
+		_explosion_sprite.hide()
+		return
+	
+	if _pot_contents == request_recipes[_current_request]: # Correct recipe
+		_current_score += 1
+	
+	_customer.animate_request_effect(_current_request)
+	
+	await _customer.animate_request_effect(_current_request)
+	await _customer.exit()
+	_next_customer()
+
+
+func _next_customer():
+	_request_label.text = ""
+	await _customer.enter()
+	_current_request = REQUESTS.values().pick_random()
+	_request_label.text = request_descriptions[_current_request]
+
+
+func _update_info_label():
+	_info_label.text = "Day 1\n"
+	_info_label.text += "Score: " + str(_current_score)

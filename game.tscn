@@ -1,88 +1,137 @@
 [gd_scene format=3 uid="uid://elst0xn32iil"]
 
 [ext_resource type="Script" uid="uid://dca4ukyix28we" path="res://game.gd" id="1_feb5d"]
-[ext_resource type="Texture2D" uid="uid://c1dduwoycjwr8" path="res://assets/human.png" id="2_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://ds2d01umuxxu8" path="res://assets/horse.jpg" id="3_feb5d"]
+[ext_resource type="Texture2D" uid="uid://bl2dvng61v76o" path="res://assets/background.png" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://6qjgt17rgpxn" path="res://customer.tscn" id="2_ryrav"]
+[ext_resource type="PackedScene" uid="uid://6hyaot8tgoye" path="res://pot.tscn" id="3_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://ca0jhi6if10sa" path="res://ingredients/ingredient.tscn" id="3_feb5d"]
+[ext_resource type="Texture2D" uid="uid://c70am0urt6dqd" path="res://assets/explosion_sprites.png" id="4_7jktm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
+atlas = ExtResource("4_7jktm")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eow3j"]
+atlas = ExtResource("4_7jktm")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j5wjh"]
+atlas = ExtResource("4_7jktm")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vef74"]
+atlas = ExtResource("4_7jktm")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hve3p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryrav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eow3j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j5wjh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vef74")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 5.0
+}]
 
 [node name="Game" type="Node2D" unique_id=222161549]
 script = ExtResource("1_feb5d")
 
-[node name="vbox" type="VBoxContainer" parent="." unique_id=881150234]
+[node name="Customer" parent="." unique_id=1384520653 instance=ExtResource("2_ryrav")]
 unique_name_in_owner = true
-offset_left = 957.0
-offset_top = 127.0
-offset_right = 1261.0
-offset_bottom = 715.0
+position = Vector2(640, 272)
 
-[node name="pot" type="Label" parent="vbox" unique_id=255956409]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.9912936, 0.3138589, 0.8215578, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 0)
-theme_override_font_sizes/font_size = 57
-text = "       pot"
+[node name="Background" type="Sprite2D" parent="." unique_id=1476604862]
+position = Vector2(640, 360)
+texture = ExtResource("2_fc0e3")
+metadata/_edit_lock_ = true
 
-[node name="items" type="GridContainer" parent="vbox" unique_id=1688623557]
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="1" type="Button" parent="vbox/items" unique_id=1639384999]
-custom_minimum_size = Vector2(150, 100)
-layout_mode = 2
-text = "1"
-
-[node name="2" type="Button" parent="vbox/items" unique_id=1758625042]
-custom_minimum_size = Vector2(150, 100)
-layout_mode = 2
-text = "2"
-
-[node name="3" type="Button" parent="vbox/items" unique_id=1164934282]
-custom_minimum_size = Vector2(150, 100)
-layout_mode = 2
-text = "3"
-
-[node name="clear" type="Button" parent="vbox" unique_id=779260089]
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "pour out ?"
-
-[node name="brew" type="Button" parent="vbox" unique_id=782553386]
-layout_mode = 2
-theme_override_font_sizes/font_size = 45
-text = "make ?"
-
-[node name="request" type="Label" parent="." unique_id=1807587528]
+[node name="Pot" parent="." unique_id=160294236 instance=ExtResource("3_fc0e3")]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 100)
-offset_left = 470.0
-offset_top = 66.0
-offset_right = 787.0
-offset_bottom = 166.0
-theme_override_font_sizes/font_size = 40
+position = Vector2(640, 488)
 
-[node name="result" type="Label" parent="." unique_id=1158587233]
-unique_name_in_owner = true
-offset_left = 8.0
-offset_right = 341.0
-offset_bottom = 87.0
-theme_override_font_sizes/font_size = 40
-
-[node name="human" type="Sprite2D" parent="." unique_id=260507249]
-unique_name_in_owner = true
-position = Vector2(626.99994, 402)
-scale = Vector2(3.2265623, 3.109375)
-texture = ExtResource("2_e2o6t")
-
-[node name="horse" type="Sprite2D" parent="." unique_id=239776061]
+[node name="ExplosionSprite" type="AnimatedSprite2D" parent="." unique_id=1901024835]
 unique_name_in_owner = true
 visible = false
-position = Vector2(1079, 326)
-texture = ExtResource("3_feb5d")
+position = Vector2(640, 336)
+scale = Vector2(2, 1.862)
+sprite_frames = SubResource("SpriteFrames_hve3p")
+animation = &"explosion"
+frame = 3
+frame_progress = 1.0
 
-[node name="score" type="Label" parent="." unique_id=844747432]
+[node name="UI" type="Node" parent="." unique_id=481724392]
+
+[node name="Ingredients" type="VBoxContainer" parent="UI" unique_id=445231188]
 unique_name_in_owner = true
-offset_left = -4.0
-offset_top = 587.0
-offset_right = 291.0
-offset_bottom = 724.0
-theme_override_font_sizes/font_size = 100
-text = "0"
+offset_left = 960.0
+offset_top = 448.0
+offset_right = 1072.0
+offset_bottom = 720.0
+size_flags_horizontal = 4
+metadata/_edit_group_ = true
+
+[node name="Ingredient" parent="UI/Ingredients" unique_id=15034733 instance=ExtResource("3_feb5d")]
+layout_mode = 2
+
+[node name="Ingredient2" parent="UI/Ingredients" unique_id=968463402 instance=ExtResource("3_feb5d")]
+layout_mode = 2
+ingred_id = 1
+
+[node name="Ingredient3" parent="UI/Ingredients" unique_id=40237033 instance=ExtResource("3_feb5d")]
+layout_mode = 2
+ingred_id = 2
+
+[node name="PotButtons" type="VBoxContainer" parent="UI" unique_id=881150234]
+unique_name_in_owner = true
+offset_left = 1120.0
+offset_top = 520.0
+offset_right = 1253.0
+offset_bottom = 650.0
+metadata/_edit_group_ = true
+
+[node name="ServeButton" type="Button" parent="UI/PotButtons" unique_id=779260089]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Serve"
+
+[node name="ClearButton" type="Button" parent="UI/PotButtons" unique_id=1299562586]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Clear"
+
+[node name="RequestLabel" type="Label" parent="UI" unique_id=1807587528]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -101.5
+offset_top = 40.0
+offset_right = 101.5
+offset_bottom = 95.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "I want to..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="UI" unique_id=844747432]
+unique_name_in_owner = true
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 114.0
+offset_bottom = 95.0
+theme_override_font_sizes/font_size = 40
+text = "Day"
+vertical_alignment = 1

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://ca0jhi6if10sa"]
+
+[ext_resource type="Script" uid="uid://cfl3606bbecrb" path="res://ingredients/ingredient.gd" id="1_11e83"]
+[ext_resource type="Texture2D" uid="uid://ckimxt84aetuh" path="res://assets/container.png" id="2_762re"]
+[ext_resource type="PackedScene" uid="uid://dlvjjkabq7xdc" path="res://ingredients/ingredient_sprite.tscn" id="3_r6hwq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u8g6t"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_veaxr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_n8app"]
+
+[node name="Ingredient" type="Button" unique_id=15034733]
+custom_minimum_size = Vector2(112, 88)
+offset_right = 112.0
+offset_bottom = 88.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_u8g6t")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_veaxr")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_n8app")
+keep_pressed_outside = true
+script = ExtResource("1_11e83")
+
+[node name="ContainerSprite" type="Sprite2D" parent="." unique_id=763083322]
+position = Vector2(56, 32)
+scale = Vector2(2, 2)
+texture = ExtResource("2_762re")
+
+[node name="IngredientSprite" parent="." unique_id=566933758 instance=ExtResource("3_r6hwq")]
+unique_name_in_owner = true
+position = Vector2(56, 32)
+
+[node name="IngredLabel" type="Label" parent="." unique_id=454973056]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -54.5
+offset_top = -23.0
+offset_right = 54.5
+grow_horizontal = 2
+grow_vertical = 0
+text = "Ingredient Name"
+horizontal_alignment = 1
+vertical_alignment = 1

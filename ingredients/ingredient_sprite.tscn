@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dlvjjkabq7xdc"]
+
+[ext_resource type="Script" uid="uid://dycka3pnu3qk2" path="res://ingredient_sprite.gd" id="1_mmw2v"]
+[ext_resource type="Texture2D" uid="uid://byycd85vxt7u3" path="res://assets/butterfly_core.png" id="2_mmw2v"]
+[ext_resource type="Texture2D" uid="uid://bn4m602ns1b3u" path="res://assets/cthulhu_tentacle.png" id="3_f0ye1"]
+[ext_resource type="Texture2D" uid="uid://bj1wkxe3ng2o6" path="res://assets/dragon_scale.png" id="4_274b4"]
+
+[node name="IngredientSprite" type="Node2D" unique_id=566933758]
+script = ExtResource("1_mmw2v")
+
+[node name="ButterflyCore" type="Sprite2D" parent="." unique_id=656140449]
+position = Vector2(-3.8146973e-06, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_mmw2v")
+
+[node name="CthulhuTentacle" type="Sprite2D" parent="." unique_id=656310691]
+position = Vector2(-3.8146973e-06, 0)
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("3_f0ye1")
+
+[node name="DragonScale" type="Sprite2D" parent="." unique_id=1423353012]
+position = Vector2(1.9999962, -2)
+scale = Vector2(2, 2)
+texture = ExtResource("4_274b4")

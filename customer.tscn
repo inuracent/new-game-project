@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://6qjgt17rgpxn"]
+
+[ext_resource type="Script" uid="uid://dqpvtungfeokl" path="res://customer.gd" id="1_7tiyv"]
+[ext_resource type="Texture2D" uid="uid://c1dduwoycjwr8" path="res://assets/human.png" id="2_f7asb"]
+[ext_resource type="Texture2D" uid="uid://ds2d01umuxxu8" path="res://assets/horse.jpg" id="3_co351"]
+
+[node name="Customer" type="Node2D" unique_id=1384520653]
+script = ExtResource("1_7tiyv")
+
+[node name="CustomerSprite" type="Sprite2D" parent="." unique_id=1563501500]
+unique_name_in_owner = true
+scale = Vector2(2, 2)
+texture = ExtResource("2_f7asb")
+
+[node name="HorseSprite" type="Sprite2D" parent="." unique_id=299605101]
+unique_name_in_owner = true
+visible = false
+position = Vector2(440, 0)
+texture = ExtResource("3_co351")
