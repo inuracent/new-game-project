@@ -31,13 +31,15 @@ static var customers_per_day: Array[int] = [
 @onready var _explosion_sprite: AnimatedSprite2D = %ExplosionSprite
 @onready var _request_label: Label = %RequestLabel
 @onready var _info_label: Label = %InfoLabel
+@onready var _day_overlay: ColorRect = %DayOverlay
+@onready var _day_overlay_label: Label = %DayOverlayLabel
 
 var _current_score: int = 0:
 	set(new_value):
 		_current_score = new_value
 		_update_info_label()
 var _current_request: REQUESTS = REQUESTS.STRONG
-var _current_day: int = 1
+var _current_day: int = 0
 var _customers_served: int = 0
 
 func _ready():
@@ -80,25 +82,26 @@ func _on_serve_button_pressed():
 	
 	if pot_contents == request_recipes[_current_request]: # Correct recipe
 		_current_score += 1
-		_request_label.text = 'thanks that is what i want :]'
+		_request_label.text = 'Thanks that is what I want :]'
 	else:
 		_request_label.text = "I gonna report your shop >:["
 		_current_score -= 1
+	
 	await _customer.animate_request_effect(request_recipes.find(pot_contents) as REQUESTS)
 	await _customer.exit()
-	_next_customer()
+	
 	_customers_served += 1
+	_update_info_label()
 
 	if _customers_served >= customers_per_day[_current_day]: # Go to next day
-		%black.visible = true
-		%count.visible = true
-		%count.text = "DAY " + str(_current_day)
-		await get_tree().create_timer(5.0).timeout
-		%black.visible = false
-		%count.visible = false
 		_current_day = mini(customers_per_day.size() - 1, _current_day + 1)
 		_customers_served = 0
+		_day_overlay_label.text = "DAY " + str(_current_day + 1)
+		_day_overlay.show()
+		await get_tree().create_timer(1.0).timeout
+		_day_overlay.hide()
 	
+	_next_customer()
 	_update_info_label()
 
 
@@ -110,8 +113,8 @@ func _next_customer():
 
 
 func _update_info_label():
-	_info_label.text = "Day " + str(_current_day) + "\n"
+	_info_label.text = "Day " + str(_current_day + 1) + "\n"
 	_info_label.text += "Served: " + str(_customers_served) + "/"
-	_info_label.text += str(customers_per_day[_current_day - 1])
+	_info_label.text += str(customers_per_day[_current_day])
 	_info_label.text += "\nScore: " + str(_current_score)
 	

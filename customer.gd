@@ -7,20 +7,17 @@ func animate_request_effect(request: Game.REQUESTS):
 	if request == Game.REQUESTS.STRONG:
 		var initial_scale := _customer_sprite.scale
 		tween.tween_property(_customer_sprite, "scale", initial_scale * 2.0, 1.0)
-		tween.tween_interval(1.0)
 		tween.tween_property(_customer_sprite, "scale", initial_scale, 1.0)
 		await tween.finished
 	
 	elif request == Game.REQUESTS.INVISIBLE:
 		tween.tween_property(_customer_sprite, "modulate:a", 0.0, 1.0)
-		tween.tween_interval(1.0)
 		tween.tween_property(_customer_sprite, "modulate:a", 1.0, 1.0)
 		await tween.finished
 	
 	elif request == Game.REQUESTS.FLY:
 		var fly_pos := _initial_pos + Vector2(0.0, -200.0)
 		tween.tween_property(_customer_sprite, "global_position", fly_pos, 1.0)
-		tween.tween_interval(1.0)
 		tween.tween_property(_customer_sprite, "global_position", _initial_pos, 1.0)
 		await tween.finished
 	
@@ -28,9 +25,9 @@ func animate_request_effect(request: Game.REQUESTS):
 		_horse_sprite.show()
 		var horse_initial_pos := _horse_sprite.global_position
 		tween.set_parallel()
-		tween.tween_property(_horse_sprite, "global_position", horse_initial_pos + Vector2(-1720, 0), 7.0)
+		tween.tween_property(_horse_sprite, "global_position", horse_initial_pos + Vector2(-1720, 0), 3.0)
 		tween.tween_property(_customer_sprite, "rotation_degrees", -90.0, 2.0).set_delay(1.5)
-		tween.tween_property(_customer_sprite, "rotation_degrees", 0.0, 2.0).set_delay(6.0)
+		tween.tween_property(_customer_sprite, "rotation_degrees", 0.0, 2.0).set_delay(3.0)
 		await tween.finished
 		
 		_horse_sprite.hide()
