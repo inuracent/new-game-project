@@ -5,7 +5,11 @@ enum REQUESTS {
 	STRONG = 0,
 	INVISIBLE,
 	FLY,
-	HORSE}
+	HORSE,
+	cthulu,
+	sleep,
+	amor,
+	}
 
 static var request_descriptions: Array[String] = [
 	"I want the strength of 10 men.",
@@ -13,12 +17,18 @@ static var request_descriptions: Array[String] = [
 	"I want to touch the sky.",
 	"I want to learn about history.",
 	"I want to give cthulhu my body",
+	'i want to sleep NOW!',
+	'i like turtle'
 ]
 static var reply_effects: Array[String] = [
 	'now i can beat up jimmy',
 	'now I can steal from the cookie jar',
 	'watch out superman i am coming for you',
 	'oh so that how they rush in war',
+	'!$&#@)&$#){/?>,<:[+=;',
+	'Z Z Z Z',
+	'YA I AM A TURTLE',
+	
 ]
 static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
 	["D", "D", "D"],
