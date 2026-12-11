@@ -20,7 +20,9 @@ static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
 	["B", "B", "D"],
 	["B", "C", "D"],
 ]
-
+static var days: Array[int] = [
+	4,5,7,10,14,19,25,32
+]
 
 
 @onready var _customer: Customer = %Customer
@@ -88,5 +90,6 @@ func _next_customer():
 
 
 func _update_info_label():
-	_info_label.text = "Day 1\n"
-	_info_label.text += "Score: " + str(_current_score)
+	_info_label.text = "Day \n" + str(days[0])
+	_info_label.text += str(_current_score)+"/" + str(days[0])
+	
