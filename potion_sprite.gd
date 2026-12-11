@@ -1,8 +1,12 @@
 class_name PotionSprite
 extends Sprite2D
 
-func randomise_color():
-	modulate = Color(randf(), randf(), randf())
+func set_up(mixed: bool):
+	if mixed:
+		texture = _other_texture
+	else:
+		texture = _main_texture
+		modulate = Color(randf(), randf(), randf())
 
 
 func fly_to(target_pos: Vector2):
@@ -18,8 +22,10 @@ func reset():
 	modulate = Color.WHITE
 
 
-
+@export var _other_texture: Texture2D = null
+var _main_texture: Texture2D = null
 var _initial_pos: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	_initial_pos = global_position
+	_main_texture = texture

@@ -110,7 +110,7 @@ func _on_serve_button_pressed():
 		_explosion_sprite.hide()
 		return
 	
-	_potion_sprite.randomise_color()
+	_potion_sprite.set_up(pot_contents == request_recipes[REQUESTS.HORSE])
 	_potion_sprite.show()
 	
 	await _explosion_sprite.animation_finished

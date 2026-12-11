@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bycvg7eh0nwer" path="res://assets/speech_bubble.png" id="6_eow3j"]
 [ext_resource type="Script" uid="uid://c0q7431wjlb66" path="res://potion_sprite.gd" id="6_vef74"]
 [ext_resource type="PackedScene" uid="uid://cc7cjdiddanuy" path="res://calendar.tscn" id="7_hve3p"]
+[ext_resource type="Texture2D" uid="uid://clcdtoa7v0r" path="res://assets/mixed_potion.png" id="7_mfdv2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ryrav"]
 atlas = ExtResource("4_7jktm")
@@ -70,9 +71,11 @@ scale = Vector2(3.4083333, 2.7775)
 texture = ExtResource("5_j5wjh")
 flip_h = true
 script = ExtResource("6_vef74")
+_other_texture = ExtResource("7_mfdv2")
 
 [node name="ExplosionSprite" type="AnimatedSprite2D" parent="." unique_id=1901024835]
 unique_name_in_owner = true
+visible = false
 position = Vector2(640, 392.00003)
 scale = Vector2(3.5312502, 3.3394377)
 sprite_frames = SubResource("SpriteFrames_hve3p")
