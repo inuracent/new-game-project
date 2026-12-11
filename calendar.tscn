@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cc7cjdiddanuy"]
+
+[ext_resource type="Texture2D" uid="uid://dhgq372a1iqjy" path="res://assets/calender.png" id="1_d4o2l"]
+[ext_resource type="Script" uid="uid://dxpc5a23nlyud" path="res://calendar.gd" id="1_f8ws7"]
+
+[node name="Calendar" type="Node2D" unique_id=1904154222]
+script = ExtResource("1_f8ws7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1975170941]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_d4o2l")
+
+[node name="XParent" type="Node2D" parent="." unique_id=529623849]
+unique_name_in_owner = true
+
+[node name="Label" type="Label" parent="XParent" unique_id=1858534516]
+offset_left = -21.0
+offset_top = -14.0
+offset_right = -11.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "X"
+
+[node name="Label2" type="Label" parent="XParent" unique_id=1344180096]
+offset_left = -15.0
+offset_top = -14.0
+offset_right = -5.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "X"
+
+[node name="Label3" type="Label" parent="XParent" unique_id=1961225312]
+offset_left = -9.0
+offset_top = -14.0
+offset_right = 1.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "X"
+
+[node name="Label4" type="Label" parent="XParent" unique_id=2142982942]
+offset_left = -3.0
+offset_top = -14.0
+offset_right = 7.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "X"
+
+[node name="Label5" type="Label" parent="XParent" unique_id=1878281560]
+offset_left = 3.0
+offset_top = -14.0
+offset_right = 13.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "X"
+
+[node name="Label6" type="Label" parent="XParent" unique_id=1832529297]
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 19.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "X"
+
+[node name="Label7" type="Label" parent="XParent" unique_id=402093699]
+offset_left = 15.0
+offset_top = -14.0
+offset_right = 25.0
+offset_bottom = 9.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 8
+text = "X"

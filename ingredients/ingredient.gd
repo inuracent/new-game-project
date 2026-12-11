@@ -22,6 +22,17 @@ func get_id() -> String:
 
 func _ready() -> void:
 	_update()
+	
+	pressed.connect(_on_pressed)
+
+
+func _on_pressed():
+	if ingred_id == INGRED_ID.B:
+		Audio.play("Sparkle")
+	elif ingred_id == INGRED_ID.C:
+		Audio.play("Splat")
+	elif ingred_id == INGRED_ID.D:
+		Audio.play("GlassBeads")
 
 
 func _update():
