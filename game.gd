@@ -117,6 +117,7 @@ func _on_serve_button_pressed():
 	await _potion_sprite.fly_to(_customer.global_position)
 	
 	if pot_contents == request_recipes[_current_request]: # Correct recipe
+		Audio.play("LongSparkle")
 		_current_score += 1
 		_speech_bubble.show()
 		_request_label.text = request_replies[_current_request]

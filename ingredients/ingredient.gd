@@ -28,7 +28,7 @@ func _ready() -> void:
 
 func _on_pressed():
 	if ingred_id == INGRED_ID.B:
-		pass
+		Audio.play("Sparkle")
 	elif ingred_id == INGRED_ID.C:
 		Audio.play("Splat")
 	elif ingred_id == INGRED_ID.D:

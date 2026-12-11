@@ -6,6 +6,8 @@
 [ext_resource type="AudioStream" uid="uid://dadjfrd3qrmyc" path="res://audio/splat.ogg" id="6_yacee"]
 [ext_resource type="AudioStream" uid="uid://bp0l3qftwtiw3" path="res://audio/button click.wav" id="7_d3qhs"]
 [ext_resource type="AudioStream" uid="uid://sdt3xu7w48r4" path="res://audio/glass_beads.ogg" id="7_lx04d"]
+[ext_resource type="AudioStream" uid="uid://daamjuucdwun5" path="res://audio/sparkle.wav" id="8_lx04d"]
+[ext_resource type="AudioStream" uid="uid://b13kg7qlbkb3v" path="res://audio/long_sparkle.ogg" id="9_k0ge0"]
 [ext_resource type="AudioStream" uid="uid://dk3gh6ypvwfrf" path="res://audio/light_thump.wav" id="10_at2qi"]
 
 [node name="Audio" type="Node" unique_id=777583097]
@@ -33,4 +35,12 @@ volume_db = -5.0
 
 [node name="GlassBeads" type="AudioStreamPlayer" parent="." unique_id=1421556722]
 stream = ExtResource("7_lx04d")
+volume_db = -5.0
+
+[node name="Sparkle" type="AudioStreamPlayer" parent="." unique_id=868472004]
+stream = ExtResource("8_lx04d")
+volume_db = -5.0
+
+[node name="LongSparkle" type="AudioStreamPlayer" parent="." unique_id=845419492]
+stream = ExtResource("9_k0ge0")
 volume_db = -5.0
