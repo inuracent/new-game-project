@@ -128,10 +128,26 @@ vertical_alignment = 1
 
 [node name="InfoLabel" type="Label" parent="UI" unique_id=844747432]
 unique_name_in_owner = true
-offset_left = 46.0
-offset_top = 42.0
-offset_right = 90.0
-offset_bottom = 76.0
-theme_override_font_sizes/font_size = 24
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 82.0
+offset_bottom = 63.0
+theme_override_font_sizes/font_size = 40
 text = "Day"
 vertical_alignment = 1
+
+[node name="black" type="ColorRect" parent="UI" unique_id=1250596797]
+unique_name_in_owner = true
+visible = false
+self_modulate = Color(0.3019608, 0.3019608, 0.3019608, 0.74509805)
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.20511743, 0.20511743, 0.20511743, 1)
+
+[node name="count" type="Label" parent="UI" unique_id=1816268239]
+unique_name_in_owner = true
+offset_left = 504.0
+offset_top = 256.0
+offset_right = 880.0
+offset_bottom = 393.0
+theme_override_font_sizes/font_size = 100

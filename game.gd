@@ -80,13 +80,22 @@ func _on_serve_button_pressed():
 	
 	if pot_contents == request_recipes[_current_request]: # Correct recipe
 		_current_score += 1
-	
+		_request_label.text = 'thanks that is what i want :]'
+	else:
+		_request_label.text = "I gonna report your shop >:["
+		_current_score -= 1
 	await _customer.animate_request_effect(request_recipes.find(pot_contents) as REQUESTS)
 	await _customer.exit()
 	_next_customer()
 	_customers_served += 1
-	
+
 	if _customers_served >= customers_per_day[_current_day]: # Go to next day
+		%black.visible = true
+		%count.visible = true
+		%count.text = "DAY " + str(_current_day)
+		await get_tree().create_timer(5.0).timeout
+		%black.visible = false
+		%count.visible = false
 		_current_day = mini(customers_per_day.size() - 1, _current_day + 1)
 		_customers_served = 0
 	
@@ -105,3 +114,4 @@ func _update_info_label():
 	_info_label.text += "Served: " + str(_customers_served) + "/"
 	_info_label.text += str(customers_per_day[_current_day - 1])
 	_info_label.text += "\nScore: " + str(_current_score)
+	
