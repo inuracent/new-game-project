@@ -25,6 +25,7 @@ func animate_request_effect(request: Game.REQUESTS):
 		await tween.finished
 	
 	elif request == Game.REQUESTS.HORSE:
+		_horse_sprite.show()
 		var horse_initial_pos := _horse_sprite.global_position
 		tween.set_parallel()
 		tween.tween_property(_horse_sprite, "global_position", horse_initial_pos + Vector2(-1720, 0), 7.0)
