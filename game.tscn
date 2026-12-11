@@ -48,7 +48,7 @@ script = ExtResource("1_feb5d")
 
 [node name="Customer" parent="." unique_id=1384520653 instance=ExtResource("2_ryrav")]
 unique_name_in_owner = true
-position = Vector2(640, 272)
+position = Vector2(640, 304)
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1476604862]
 position = Vector2(640, 360)
@@ -57,13 +57,13 @@ metadata/_edit_lock_ = true
 
 [node name="Pot" parent="." unique_id=160294236 instance=ExtResource("3_fc0e3")]
 unique_name_in_owner = true
-position = Vector2(640, 488)
+position = Vector2(640, 536)
 
 [node name="ExplosionSprite" type="AnimatedSprite2D" parent="." unique_id=1901024835]
 unique_name_in_owner = true
 visible = false
-position = Vector2(640, 336)
-scale = Vector2(2, 1.862)
+position = Vector2(640, 392.00003)
+scale = Vector2(3.5312502, 3.3394377)
 sprite_frames = SubResource("SpriteFrames_hve3p")
 animation = &"explosion"
 frame = 3
@@ -128,10 +128,10 @@ vertical_alignment = 1
 
 [node name="InfoLabel" type="Label" parent="UI" unique_id=844747432]
 unique_name_in_owner = true
-offset_left = 40.0
-offset_top = 40.0
-offset_right = 114.0
-offset_bottom = 95.0
+offset_left = 46.0
+offset_top = 42.0
+offset_right = 120.0
+offset_bottom = 97.0
 theme_override_font_sizes/font_size = 40
 text = "Day"
 vertical_alignment = 1
