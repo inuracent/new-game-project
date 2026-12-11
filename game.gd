@@ -43,8 +43,6 @@ static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
 
 static var customers_per_day: Array[int] = [4,5,7,10,14,19,25,32]
 
-
-
 @onready var _customer: Customer = %Customer
 @onready var _pot: Pot = %Pot
 @onready var _explosion_sprite: AnimatedSprite2D = %ExplosionSprite

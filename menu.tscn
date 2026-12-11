@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://cvkvtb25je5tc"]
+
+[ext_resource type="Texture2D" uid="uid://c1dduwoycjwr8" path="res://assets/human.png" id="1_ouk20"]
+[ext_resource type="Texture2D" uid="uid://dhgq372a1iqjy" path="res://assets/calender.png" id="1_ytr4m"]
+[ext_resource type="Texture2D" uid="uid://c70am0urt6dqd" path="res://assets/explosion_sprites.png" id="2_mae5d"]
+[ext_resource type="Texture2D" uid="uid://clcdtoa7v0r" path="res://assets/mixed_potion.png" id="3_l48gv"]
+[ext_resource type="Texture2D" uid="uid://bycvg7eh0nwer" path="res://assets/speech_bubble.png" id="5_ecwwl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
+bg_color = Color(1.2513996e-06, 0.6646951, 0.29900306, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hy44"]
+atlas = ExtResource("2_mae5d")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytr4m"]
+atlas = ExtResource("2_mae5d")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l48gv"]
+atlas = ExtResource("2_mae5d")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecwwl"]
+atlas = ExtResource("2_mae5d")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kk3ma"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hy44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytr4m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l48gv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ecwwl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nrnbx"]
+bg_color = Color(0.8421364, 0.544564, 0, 1)
+
+[node name="menu" type="Node2D" unique_id=1558090307]
+
+[node name="name" type="Label" parent="." unique_id=1622907235]
+unique_name_in_owner = true
+texture_filter = 5
+offset_left = 424.0
+offset_top = 8.0
+offset_right = 865.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0.9999997, 0.19248846, 0.36627477, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 140
+text = "noitop"
+
+[node name="play" type="Button" parent="." unique_id=1707873127]
+unique_name_in_owner = true
+offset_left = 464.0
+offset_top = 224.0
+offset_right = 824.0
+offset_bottom = 328.0
+theme_override_colors/font_color = Color(0.9471994, 0.9471994, 0.9471994, 1)
+theme_override_font_sizes/font_size = 57
+theme_override_styles/normal = SubResource("StyleBoxFlat_kk3ma")
+text = "PLAY ?"
+
+[node name="date" type="Sprite2D" parent="." unique_id=1071691907]
+unique_name_in_owner = true
+position = Vector2(134.00002, 134)
+scale = Vector2(2.4062502, 2.65625)
+texture = ExtResource("1_ytr4m")
+
+[node name="human" type="Sprite2D" parent="." unique_id=1122319827]
+unique_name_in_owner = true
+position = Vector2(144, 616)
+scale = Vector2(2.75, 2.75)
+texture = ExtResource("1_ouk20")
+
+[node name="potion" type="Sprite2D" parent="." unique_id=1671114565]
+unique_name_in_owner = true
+position = Vector2(1160, 544)
+scale = Vector2(9.750001, 11.375)
+texture = ExtResource("3_l48gv")
+
+[node name="boom" type="AnimatedSprite2D" parent="." unique_id=698773583]
+unique_name_in_owner = true
+position = Vector2(144, 464)
+sprite_frames = SubResource("SpriteFrames_kk3ma")
+
+[node name="text" type="Sprite2D" parent="." unique_id=1362017201]
+unique_name_in_owner = true
+position = Vector2(447.99997, 584.00006)
+scale = Vector2(3.6833334, 2.65)
+texture = ExtResource("5_ecwwl")
+
+[node name="message" type="Label" parent="." unique_id=738951552]
+unique_name_in_owner = true
+offset_left = 272.0
+offset_top = 504.0
+offset_right = 658.0
+offset_bottom = 617.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 37
+text = "this game is literally
+mind blowing"
+
+[node name="BG" type="ColorRect" parent="." unique_id=6511769]
+unique_name_in_owner = true
+z_index = -20
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.77696127, 0.39408672, 0.7707012, 1)
+
+[node name="credit" type="Button" parent="." unique_id=2066511238]
+unique_name_in_owner = true
+offset_left = 464.0
+offset_top = 360.0
+offset_right = 816.0
+offset_bottom = 458.0
+theme_override_colors/font_color = Color(0.9889428, 0.8134616, 1.1551381e-06, 1)
+theme_override_font_sizes/font_size = 65
+theme_override_styles/normal = SubResource("StyleBoxFlat_nrnbx")
+text = "credits"
