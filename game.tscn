@@ -1,25 +1,14 @@
 [gd_scene format=3 uid="uid://elst0xn32iil"]
 
-[ext_resource type="Script" uid="uid://dca4ukyix28we" path="res://shop.gd" id="1_80nbo"]
-[ext_resource type="Texture2D" uid="uid://c1dduwoycjwr8" path="res://human.png" id="2_e2o6t"]
-[ext_resource type="Texture2D" uid="uid://ds2d01umuxxu8" path="res://horse.jpg" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://dca4ukyix28we" path="res://game.gd" id="1_feb5d"]
+[ext_resource type="Texture2D" uid="uid://c1dduwoycjwr8" path="res://assets/human.png" id="2_e2o6t"]
+[ext_resource type="Texture2D" uid="uid://ds2d01umuxxu8" path="res://assets/horse.jpg" id="3_feb5d"]
 
-[node name="Control" type="Control" unique_id=1379450272]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 3.0
-offset_top = 4.0
-offset_right = 3.0
-offset_bottom = 4.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_80nbo")
+[node name="Game" type="Node2D" unique_id=222161549]
+script = ExtResource("1_feb5d")
 
 [node name="vbox" type="VBoxContainer" parent="." unique_id=881150234]
 unique_name_in_owner = true
-layout_mode = 0
 offset_left = 957.0
 offset_top = 127.0
 offset_right = 1261.0
@@ -64,7 +53,6 @@ text = "make ?"
 [node name="request" type="Label" parent="." unique_id=1807587528]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 100)
-layout_mode = 0
 offset_left = 470.0
 offset_top = 66.0
 offset_right = 787.0
@@ -73,7 +61,6 @@ theme_override_font_sizes/font_size = 40
 
 [node name="result" type="Label" parent="." unique_id=1158587233]
 unique_name_in_owner = true
-layout_mode = 0
 offset_left = 8.0
 offset_right = 341.0
 offset_bottom = 87.0
@@ -93,7 +80,6 @@ texture = ExtResource("3_feb5d")
 
 [node name="score" type="Label" parent="." unique_id=844747432]
 unique_name_in_owner = true
-layout_mode = 0
 offset_left = -4.0
 offset_top = 587.0
 offset_right = 291.0

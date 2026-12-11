@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ds2d01umuxxu8"
-path="res://.godot/imported/horse.jpg-a7935015822f0a242580cb98a5c95709.ctex"
+path="res://.godot/imported/horse.jpg-04b1f73e50aaa30cc69ae83f257d533f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://horse.jpg"
-dest_files=["res://.godot/imported/horse.jpg-a7935015822f0a242580cb98a5c95709.ctex"]
+source_file="res://assets/horse.jpg"
+dest_files=["res://.godot/imported/horse.jpg-04b1f73e50aaa30cc69ae83f257d533f.ctex"]
 
 [params]
 
