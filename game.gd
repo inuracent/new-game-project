@@ -20,7 +20,7 @@ static var request_recipes: Array[Array] = [ # Must be alphabetically sorted!
 	["D", "D", "D"],
 	["B", "B", "C"],
 	["B", "B", "D"],
-	[],
+	["B", "C", "D"],
 ]
 
 
