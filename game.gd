@@ -62,12 +62,14 @@ var _current_day: int = 0
 var _customers_served: int = 0
 
 func _ready():
+	Audio.play_bgm("Bgm")
+	
 	for child in %Ingredients.get_children():
 		if child is Ingredient:
 			child.pressed.connect(_on_ingredient_pressed.bind(child))
 	
 	%ServeButton.pressed.connect(_on_serve_button_pressed)
-	%ClearButton.pressed.connect(_pot.clear)
+	%ClearButton.pressed.connect(_on_clear_button_pressed)
 	
 	_explosion_sprite.hide()
 	
@@ -84,6 +86,7 @@ func _on_ingredient_pressed(ingredient: Ingredient):
 
 
 func _on_serve_button_pressed():
+	Audio.play("ButtonClick")
 	if not _pot.is_full():
 		print("Pot needs 3 ingredients")
 		return
@@ -124,6 +127,11 @@ func _on_serve_button_pressed():
 	_update_info_label()
 
 
+func _on_clear_button_pressed():
+	Audio.play("ButtonClick")
+	_pot.clear()
+
+
 func _next_customer():
 	_request_label.text = ""
 	await _customer.enter()
@@ -136,4 +144,3 @@ func _update_info_label():
 	_info_label.text += "Served: " + str(_customers_served) + "/"
 	_info_label.text += str(customers_per_day[_current_day])
 	_info_label.text += "\nScore: " + str(_current_score)
-	

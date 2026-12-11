@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://wnoeehwyxse8"]
+
+[ext_resource type="Script" uid="uid://c3g6d60ysudwc" path="res://autoload/audio.gd" id="1_7246o"]
+[ext_resource type="AudioStream" uid="uid://cythvpgp6arni" path="res://audio/two_left_socks.ogg" id="2_uw2yb"]
+[ext_resource type="AudioStream" uid="uid://bp0l3qftwtiw3" path="res://audio/button click.wav" id="7_d3qhs"]
+[ext_resource type="AudioStream" uid="uid://dk3gh6ypvwfrf" path="res://audio/light_thump.wav" id="10_at2qi"]
+
+[node name="Audio" type="Node" unique_id=777583097]
+script = ExtResource("1_7246o")
+
+[node name="Bgm" type="Node" parent="." unique_id=343614193 groups=["bgm"]]
+
+[node name="Bgm1" type="AudioStreamPlayer" parent="Bgm" unique_id=1617891302]
+stream = ExtResource("2_uw2yb")
+volume_db = -10.0
+
+[node name="ButtonClick" type="AudioStreamPlayer" parent="." unique_id=279133238]
+stream = ExtResource("7_d3qhs")
+
+[node name="Thump" type="AudioStreamPlayer" parent="." unique_id=1745563231]
+stream = ExtResource("10_at2qi")
